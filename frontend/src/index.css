@@ -1,0 +1,220 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg: #0a0a0f;
+  --panel-bg: rgba(20, 20, 30, 0.7);
+  --border: rgba(255, 255, 255, 0.1);
+  --text: #e2e8f0;
+  --text-dim: #94a3b8;
+  --accent: #3b82f6;
+  --accent-glow: rgba(59, 130, 246, 0.5);
+  --alert: #ef4444;
+  --alert-glow: rgba(239, 68, 68, 0.5);
+  --wait: #10b981;
+  --wait-glow: rgba(16, 185, 129, 0.5);
+  --offline: #6b7280;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  background-image: radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.1), transparent 50%);
+  color: var(--text);
+  font-family: 'Inter', system-ui, sans-serif;
+  overflow: hidden;
+}
+
+#root {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  padding: 1rem;
+  gap: 1rem;
+}
+
+.dashboard-layout {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  grid-template-rows: 1fr auto;
+  gap: 1rem;
+  width: 100%;
+  height: 100%;
+}
+
+.panel {
+  background: var(--panel-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  backdrop-filter: blur(12px);
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  transition: border-color 0.3s ease;
+}
+
+.panel:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+h2 {
+  margin-top: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.8rem;
+  margin-bottom: 1rem;
+}
+
+/* Toggle Switch Styles */
+.toggle {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 24px;
+}
+.toggle input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: var(--offline);
+  transition: .4s;
+  border-radius: 24px;
+}
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: .4s;
+  border-radius: 50%;
+}
+input:checked + .slider { background-color: var(--accent); }
+input:checked + .slider.alert { background-color: var(--alert); }
+input:checked + .slider:before { transform: translateX(20px); }
+
+/* Buttons */
+button.fail-btn {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid var(--alert);
+  color: var(--alert);
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+button.fail-btn:hover {
+  background: var(--alert);
+  color: white;
+  box-shadow: 0 0 15px var(--alert-glow);
+}
+
+/* Micro-animations */
+@keyframes pulseGlow {
+  0% { box-shadow: 0 0 5px var(--alert-glow); }
+  50% { box-shadow: 0 0 20px var(--alert-glow); }
+  100% { box-shadow: 0 0 5px var(--alert-glow); }
+}
+
+.alert-card {
+  border-left: 4px solid var(--alert);
+  animation: pulseGlow 2s infinite;
+}
+
+/* Event List */
+.events-container {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.event-item {
+  background: rgba(0,0,0,0.2);
+  padding: 0.8rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+.event-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.event-reason {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  line-height: 1.4;
+}
+
+/* Badges */
+.badge {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+.badge.alert { background: var(--alert); color: white; }
+.badge.wait { background: var(--wait); color: white; }
+
+/* Grid for Properties */
+.prop-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+}
+.prop-item {
+  background: rgba(255,255,255,0.05);
+  padding: 0.8rem;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+}
+
+/* Network Graph */
+.graph-container {
+  grid-row: 1 / 3;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: radial-gradient(circle at center, rgba(30,30,45,0.5) 0%, transparent 100%);
+  overflow: hidden;
+}
+
+.node {
+  transition: all 0.3s;
+}
+.node text {
+  font-family: inherit;
+  font-weight: bold;
+  fill: white;
+  pointer-events: none;
+}
+.agent-dot {
+  filter: drop-shadow(0 0 6px var(--accent-glow));
+}
